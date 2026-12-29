@@ -123,6 +123,10 @@ checks the signature and the image itself, and restarts into the new version; if
 fails (or **Cancel update**), it keeps the firmware it has. Park and keep the ignition on
 meanwhile.
 
+A dashboard running a custom build (firmware someone built themselves, `build=custom` in
+INFO) shows "custom firmware" and isn't offered updates; `make restore` in eam-firmware,
+or the microSD card, puts CNEST's firmware back.
+
 Dashboards on firmware older than 2.0.6 can't take updates over Bluetooth: install the
 latest once from the microSD card (cnest.io/firmware). The protocol is in
 docs/nav_ble_protocol.md, "Firmware update".

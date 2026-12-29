@@ -120,10 +120,12 @@ object FirmwarePackage {
      * What the dashboard runs, from INFO (`fw=2.0.5 fwnum=2000005 var=... fwup=2 panel=340`).
      * [updateProtocol]: 0 none, 1 pieces without a checksum, 2 pieces with a CRC-32.
      * [panel]: the display set in the dashboard's flash (340 or 399), null if not reported.
+     * [custom]: `build=custom`, a firmware someone built themselves rather than CNEST's
+     * release; it takes no updates from the phone (it reports `fwup=0` too).
      */
     data class DashboardFirmware(
         val version: String, val number: Long, val variant: String, val updateProtocol: Int,
-        val panel: Int? = null,
+        val panel: Int? = null, val custom: Boolean = false,
     ) {
         val updatable: Boolean get() = updateProtocol in 1..2
     }
@@ -137,7 +139,7 @@ object FirmwarePackage {
         val number = fields["fwnum"]?.toLongOrNull() ?: return null
         val variant = fields["var"] ?: return null
         return DashboardFirmware(version, number, variant, fields["fwup"]?.toIntOrNull() ?: 0,
-            fields["panel"]?.toIntOrNull())
+            fields["panel"]?.toIntOrNull(), fields["build"] == "custom")
     }
 
     /** The dashboard's display, for people: from `panel=` (the build name no longer says). */

@@ -180,6 +180,8 @@ class MainActivity : Activity() {
         val latest = FirmwareRepository.latest
         val lines = mutableListOf<String>()
         lines += when {
+            dash != null && dash.custom ->
+                "Dashboard: ${dash.version}, custom firmware (${FirmwarePackage.describeDisplay(dash)})"
             dash != null -> "Dashboard: ${dash.version} (${FirmwarePackage.describeDisplay(dash)})"
             FirmwareRepository.dashboardTooOld ->
                 "Dashboard: firmware too old for updates from the phone - install the latest from the microSD card once (cnest.io/firmware)"
@@ -188,6 +190,7 @@ class MainActivity : Activity() {
         if (latest != null) {
             lines += "Latest on cnest.io: ${latest.version}" + when {
                 dash == null -> ""
+                dash.custom -> " - not installed on custom firmware"
                 latest.number > dash.number -> " - update available"
                 else -> " - up to date"
             }
@@ -227,6 +230,8 @@ class MainActivity : Activity() {
             dash == null && FirmwareRepository.dashboardTooOld ->
                 "The dashboard's firmware is too old for updates from the phone - install the latest from the microSD card once (cnest.io/firmware)"
             dash == null || !NavRepository.linkConnected -> "Wait until the app is connected to the dashboard"
+            dash.custom ->
+                "This dashboard runs custom firmware, so the app doesn't update it. To go back to CNEST's firmware: cnest.io/firmware"
             !dash.updatable -> "This dashboard can't take updates from the phone - use the microSD card"
             latest == null -> "Haven't heard from cnest.io yet - tap Check for update"
             latest.number <= dash.number ->

@@ -579,7 +579,7 @@ class BleLink(private val context: Context) {
         servicesReady = true
         val fw = info?.let { FirmwarePackage.dashboardFirmware(it) }
         DiagRepository.setVersion(info?.let { DiagProtocol.diagVersion(it) } ?: 0)
-        FirmwareRepository.setDashboard(fw, tooOld = info != null && (fw == null || !fw.updatable))
+        FirmwareRepository.setDashboard(fw, tooOld = info != null && (fw == null || (!fw.updatable && !fw.custom)))
         val version = info?.let { NavProtocol.infoVersion(it) }
         if (version != null && version != NavProtocol.VERSION) {
             report("Dashboard speaks protocol $version, this app ${NavProtocol.VERSION} - update " +

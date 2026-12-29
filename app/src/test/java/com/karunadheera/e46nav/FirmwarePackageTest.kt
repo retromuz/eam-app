@@ -102,6 +102,11 @@ class FirmwarePackageTest {
         assertEquals("e46-ashtray-p4-r3", d.variant)
         assertEquals(340, d.panel)
         assertTrue(d.updatable)
+        assertFalse(d.custom)
+        val c = FirmwarePackage.dashboardFirmware(
+            "EAM-NAV 2 icon=96x96x4 bond fw=2.0.24-dev.2 fwnum=2000024 var=e46-ashtray-p4-r3 fwup=0 panel=340 clock=1 diag=2 build=custom")!!
+        assertTrue(c.custom)
+        assertFalse(c.updatable)
         assertEquals("3.4\" display", FirmwarePackage.describeDisplay(d))
         assertEquals("3.99\" display", FirmwarePackage.describeDisplay(d.copy(panel = 399)))
         assertEquals("e46-ashtray-p4", FirmwarePackage.describeDisplay(d.copy(variant = "e46-ashtray-p4", panel = null)))
