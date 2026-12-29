@@ -111,6 +111,9 @@ object DiagProtocol {
      * Who the scan asks, by DS2 address (E46). Only the units on the dashboard's K-Line wire
      * (OBD pin 7, the DME's) can answer; the rest stay silent.
      */
+    /** The MS43's ID_BMW_NR (software families 430037-430069). */
+    val MS43_PART_NUMBERS = setOf("7511570", "7519308", "7545150", "7551615")
+
     val UNITS = listOf(
         ControlUnit(0x12, "Engine (DME)", "mss54ds0", Reader.MSS54),
         ControlUnit(0x32, "Gearbox (SMG)", "smg2", Reader.SMG2),
@@ -298,6 +301,11 @@ object DiagProtocol {
      * are shown raw rather than decoded with the wrong table.
      */
     fun variantOf(unit: ControlUnit, ident: ByteArray?): ControlUnit = when (unit.address) {
+        // The DME: the M54 cars' MS43 (by its part number, the ident's first 7 characters)
+        // has other fault codes than the M3's MSS54, so its faults are shown raw.
+        0x12 -> if (ident != null && ident.size > 10 && status(ident) == 0xA0 &&
+            String(ident, 3, 7, Charsets.US_ASCII) in MS43_PART_NUMBERS)
+            unit.copy(name = "Engine (DME, MS43)", sgbd = null, reader = null) else unit
         0xA4 -> if (ident != null && ident.size > 10 && status(ident) == 0xA0 && (ident[9].toInt() and 0xFF) == 9)
             unit.copy(sgbd = "mrs4", reader = Reader.MRS4) else unit
         // D_0000: byte 9 picks ZKE5_S12 (45 46 55 56) or ZKE5 (40 41 42 50 51 52); both read the
