@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy: two overlapping rounded pages (the front one an outline, the back one an L). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Front page -->
+    <path
+        android:pathData="M10,2.5h7.5a3,3 0,0 1,3 3v10a3,3 0,0 1,-3 3h-7.5a3,3 0,0 1,-3 -3v-10a3,3 0,0 1,3 -3z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF000000"
+        android:fillColor="#00000000" />
+    <!-- Back page, showing to the left and below -->
+    <path
+        android:pathData="M4,7v10.5a4,4 0,0 0,4 4h8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF000000"
+        android:fillColor="#00000000" />
+</vector>

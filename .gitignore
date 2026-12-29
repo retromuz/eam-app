@@ -1,0 +1,27 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+.gradle-bootstrap/
+crash/
+keystore.properties
+*.jks
+*.keystore
+release/
+version.properties.new
+.kotlin/
+
+# Signing: the upload key and its passwords never go in git
+*.pem
+*.p12
+
+# Fault-code tables from BMW's INPA files: kept in the private eam-hardware repo,
+# copied in by `make diag-tables`
+app/src/main/assets/diag/
